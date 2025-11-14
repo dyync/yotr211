@@ -48,20 +48,16 @@ current_pipeline = None
 # image
 current_model = None
 # image
-def load_model(model_id, device="cuda", dtype=torch.float16):
+def load_model():
     try:
         global current_model
-        print(f'[{datetime.now().strftime("%Y-%m-%d %H:%M:%S")}] [START] [load_model] trying to load model: {model_id}')
         
         # Load the base model only (no LoRA adapters, avoids PEFT requirement)
         current_model = StableDiffusionXLPipeline.from_pretrained(
-            model_id,
-            torch_dtype=dtype,
-            use_safetensors=True
-        )
-
-        # Move to the specified device
-        current_model.to(device)
+            "fluently/Fluently-XL-Final",
+            torch_dtype=torch.float16,
+            use_safetensors=True,
+        ).to("cuda")
     
         print(f'[{datetime.now().strftime("%Y-%m-%d %H:%M:%S")}] [START] [load_model] [success] Model loaded!')
     except Exception as e:
@@ -70,6 +66,7 @@ def load_model(model_id, device="cuda", dtype=torch.float16):
 # image
 def generate_image(
     prompt: str,
+    output_path: str,
     negative_prompt: str = "",
     use_negative_prompt: bool = False,
     seed: int = 0,
@@ -479,7 +476,8 @@ async def generateimage(request: Request):
 
             
             result = generate_image(
-                req_data["image_prompt"]
+                req_data["image_prompt"],
+                req_image_path
             )
             print(f'[{datetime.now().strftime("%Y-%m-%d %H:%M:%S")}] [generate_image] result {result}')
             logging.info(f'[{datetime.now().strftime("%Y-%m-%d %H:%M:%S")}] [generate_image] result {result}')
