@@ -2953,8 +2953,8 @@ def create_app():
                     with gr.Row(visible=False) as row_vip_settings_point:
                         vip_cv2_point_color = gr.Slider(1, 200, value=20, step=5, label="Radius")
 
-                    vip_settings_radio=gr.Radio(defaults_frontend['vip_models'], value="Öl", label="Stil", show_label=False)
-                    vip_settings_text = gr.Textbox(value="",visible=False)            
+                vip_settings_radio=gr.Radio(defaults_frontend['vip_models'], value="Öl", label="Stil", show_label=False)
+                vip_settings_text = gr.Textbox(value="",visible=False)            
             with gr.TabItem("Video", id=3):
 
 
