@@ -2936,33 +2936,25 @@ def create_app():
                     vip_output_text = gr.Textbox(value="",visible=False)
 
                 with gr.Row(visible=False) as row_vip_settings:
-                    with gr.Accordion(("Einstellungen"), open=True, visible=True) as acc_vip_settings:
-                        
-                        with gr.Row(visible=True) as row_vip_selected:
-                            vip_settings_radio=gr.Radio(defaults_frontend['vip_models'], value="Öl", label="Stil", show_label=False)
-                            vip_settings_text = gr.Textbox(value="",visible=False)
-                        
-                        with gr.Row(visible=False) as row_vip_settings_oil:
-                            with gr.Accordion("Öl", open=True):
-                                vip_cv2_oil_pinsel = gr.Slider(1, 50, value=10, step=1, label="Pinsel", info=f"Stärke")
-                                vip_cv2_oil_radius = gr.Slider(1, 100, value=25, step=1, label="Radius", info=f"Ähnliche Pixel")
-                                
-                        with gr.Row(visible=False) as row_vip_settings_aquarell:
-                            with gr.Accordion("Aquarell", open=True):
-                                vip_cv2_aquarell_pinsel = gr.Slider(1, 200, value=170, step=1, label="Pinsel", info=f"Stärke")
-                                vip_cv2_aquarell_radius = gr.Slider(0.00, 1, value=0.62, step=0.01, label="Radius")
-                                                        
-                        with gr.Row(visible=False) as row_vip_settings_bleistift:
-                            with gr.Accordion("Bleistift", open=True):
-                                vip_cv2_bleistift_buntstift=gr.Radio(["Bleistift", "Buntstift"], value="Bleistift", label="Farbe")
-                                vip_cv2_bleistift_pinsel = gr.Slider(1, 50, value=20, step=1, label="Pinsel", info=f"Stärke")
-                                vip_cv2_bleistift_radius = gr.Slider(0.01, 1, value=0.18, step=0.01, label="Radius")
-                                vip_cv2_bleistift_schatten = gr.Slider(0.00, 1, value=0.05, step=0.01, label="Schatten", visible=False)
-                                                        
-                        with gr.Row(visible=False) as row_vip_settings_point:
-                            with gr.Accordion("Pointillismus", open=True):
-                                vip_cv2_point_color = gr.Slider(1, 200, value=20, step=5, label="Radius")
-                                                   
+                    with gr.Row(visible=False) as row_vip_settings_oil:
+                        vip_cv2_oil_pinsel = gr.Slider(1, 50, value=10, step=1, label="Pinsel", info=f"Stärke")
+                        vip_cv2_oil_radius = gr.Slider(1, 100, value=25, step=1, label="Radius", info=f"Ähnliche Pixel")
+                            
+                    with gr.Row(visible=False) as row_vip_settings_aquarell:
+                        vip_cv2_aquarell_pinsel = gr.Slider(1, 200, value=170, step=1, label="Pinsel", info=f"Stärke")
+                        vip_cv2_aquarell_radius = gr.Slider(0.00, 1, value=0.62, step=0.01, label="Radius")
+                                                    
+                    with gr.Row(visible=False) as row_vip_settings_bleistift:
+                        vip_cv2_bleistift_buntstift=gr.Radio(["Bleistift", "Buntstift"], value="Bleistift", label="Farbe")
+                        vip_cv2_bleistift_pinsel = gr.Slider(1, 50, value=20, step=1, label="Pinsel", info=f"Stärke")
+                        vip_cv2_bleistift_radius = gr.Slider(0.01, 1, value=0.18, step=0.01, label="Radius")
+                        vip_cv2_bleistift_schatten = gr.Slider(0.00, 1, value=0.05, step=0.01, label="Schatten", visible=True)
+                                                    
+                    with gr.Row(visible=False) as row_vip_settings_point:
+                        vip_cv2_point_color = gr.Slider(1, 200, value=20, step=5, label="Radius")
+
+                    vip_settings_radio=gr.Radio(defaults_frontend['vip_models'], value="Öl", label="Stil", show_label=False)
+                    vip_settings_text = gr.Textbox(value="",visible=False)            
             with gr.TabItem("Video", id=3):
 
 
